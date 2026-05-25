@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Indiagram | Made in India</title>
+    <meta name="description" content="Indiagram - The premium Indian social network. Share stories, posts, and connect with friends.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Sidebar / Bottom Nav -->
+        <nav class="navigation">
+            <div class="nav-brand">
+                <div class="brand-logo-container">
+                    <span class="brand-icon"><i data-lucide="aperture"></i></span>
+                </div>
+                <h1 class="brand-text">Indiagram</h1>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active" data-view="view-home">
+                    <i data-lucide="home"></i>
+                    <span>Home</span>
+                </li>
+                <li class="nav-item" data-view="view-search">
+                    <i data-lucide="search"></i>
+                    <span>Explore</span>
+                </li>
+                <li class="nav-item" data-view="view-chat">
+                    <i data-lucide="message-circle"></i>
+                    <span>Messages</span>
+                    <span class="notification-badge">3</span>
+                </li>
+                <li class="nav-item" data-view="view-ads">
+                    <i data-lucide="bar-chart-2"></i>
+                    <span>Ads Manager</span>
+                </li>
+                <li class="nav-item" data-view="view-profile">
+                    <div class="profile-pic-small">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="Profile">
+                    </div>
+                    <span>Profile</span>
+                </li>
+            </ul>
+            <div class="nav-more">
+                <i data-lucide="menu"></i>
+                <span>More</span>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- HOME VIEW -->
+            <section id="view-home" class="view active">
+                <header class="mobile-header">
+                    <h1 class="brand-text">Indiagram</h1>
+                    <div class="mobile-header-actions">
+                        <i data-lucide="heart"></i>
+                        <i data-lucide="message-circle"></i>
+                    </div>
+                </header>
+
+                <div class="stories-container">
+                    <div class="story-tray" id="story-tray">
+                        <!-- Stories injected via JS -->
+                    </div>
+                </div>
+
+                <div class="feed-container" id="post-feed">
+                    <!-- Posts injected via JS -->
+                </div>
+            </section>
+
+            <!-- CHAT VIEW -->
+            <section id="view-chat" class="view hidden">
+                <header class="view-header">
+                    <h2>Messages</h2>
+                    <i data-lucide="edit"></i>
+                </header>
+                <div class="chat-search">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search for users or groups...">
+                </div>
+                <div class="chat-list" id="chat-list">
+                    <!-- Chats injected via JS -->
+                </div>
+            </section>
+
+            <!-- SEARCH / EXPLORE VIEW -->
+            <section id="view-search" class="view hidden">
+                <div class="explore-search">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search... (Try 'Taj Mahal')">
+                </div>
+                <div class="explore-grid" id="explore-grid">
+                    <!-- Explore posts injected via JS -->
+                </div>
+            </section>
+
+            <!-- PROFILE VIEW -->
+            <section id="view-profile" class="view hidden">
+                <div class="profile-header">
+                    <div class="profile-info">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="My Profile" class="profile-avatar">
+                        <div class="profile-stats">
+                            <div class="stat"><strong>42</strong><span>Posts</span></div>
+                            <div class="stat"><strong>14.2K</strong><span>Followers</span></div>
+                            <div class="stat"><strong>1,024</strong><span>Following</span></div>
+                        </div>
+                    </div>
+                    <div class="profile-bio">
+                        <h3>Aarav Sharma</h3>
+                        <div class="company-badge"><i data-lucide="briefcase"></i> <span>Company Account</span></div>
+                        <p>Building the future of social in India 🇮🇳<br>Co-founder @Indiagram<br>📍 Mumbai</p>
+                        <a href="#" class="profile-link">indiagram.in</a>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-secondary">Edit Profile</button>
+                        <button class="btn btn-secondary">Share Profile</button>
+                    </div>
+                </div>
+                
+                <div class="profile-tabs">
+                    <div class="tab active"><i data-lucide="grid"></i> POSTS</div>
+                    <div class="tab"><i data-lucide="bookmark"></i> SAVED</div>
+                    <div class="tab"><i data-lucide="user-circle"></i> TAGGED</div>
+                </div>
+
+                <div class="profile-grid" id="profile-grid">
+                    <!-- Grid items injected via JS -->
+                </div>
+            </section>
+
+            <!-- ADS DASHBOARD VIEW -->
+            <section id="view-ads" class="view hidden">
+                <header class="view-header">
+                    <h2>Ads Manager</h2>
+                    <button class="btn btn-primary">+ New Campaign</button>
+                </header>
+                <div class="dashboard-stats">
+                    <div class="dash-card">
+                        <span class="dash-label">Total Impressions</span>
+                        <h3 class="dash-value">1.2M</h3>
+                        <span class="dash-trend positive">+12% <i data-lucide="trending-up"></i></span>
+                    </div>
+                    <div class="dash-card">
+                        <span class="dash-label">Total Clicks</span>
+                        <h3 class="dash-value">45.8K</h3>
+                        <span class="dash-trend positive">+5% <i data-lucide="trending-up"></i></span>
+                    </div>
+                    <div class="dash-card">
+                        <span class="dash-label">Revenue Spend (₹)</span>
+                        <h3 class="dash-value">₹12,450</h3>
+                        <span class="dash-trend neutral">0% <i data-lucide="minus"></i></span>
+                    </div>
+                </div>
+                
+                <h3 class="section-title">Active Campaigns</h3>
+                <div class="active-campaigns" id="active-campaigns">
+                    <!-- Campaigns injected via JS -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Right Sidebar (Suggestions / Trends) - Desktop only -->
+        <aside class="right-sidebar">
+            <div class="user-mini-profile">
+                <img src="https://i.pravatar.cc/150?img=11" alt="My Profile">
+                <div class="user-info">
+                    <h4>aarav.sharma</h4>
+                    <span>Aarav Sharma</span>
+                </div>
+                <button class="btn-text">Switch</button>
+            </div>
+            
+            <div class="suggestions">
+                <div class="suggestions-header">
+                    <h3>Suggested for you</h3>
+                    <button class="btn-text">See All</button>
+                </div>
+                <div class="suggestion-list" id="suggestion-list">
+                    <!-- Suggestions injected via JS -->
+                </div>
+            </div>
+            <div class="footer-links">
+                <p>About • Help • Press • API • Jobs • Privacy • Terms • Locations • Language</p>
+                <p>© 2026 INDIAGRAM FROM BHARAT</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modals Overlay -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <!-- Modals injected via JS -->
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
